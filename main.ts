@@ -16,10 +16,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Revision: specify filtered water — chlorine/chloramine in tap water is
+// the biggest repeatability killer in a 16h steep, and the recipe still
+// fits the 180-character budget (174 characters).
 const RECIPE =
-  "100g coarse coffee + 800g cold water (1:8); stir 10s, steep 16h at 20C, " +
-  "paper-filter. Dilute 1:1 over ice. Secret: rinse grounds 10s hot first " +
-  "to strip bitter fines.";
+  "100g coarse coffee + 800g cold filtered water (1:8); stir 10s, steep " +
+  "16h at 20C, paper-filter. Dilute 1:1 over ice. Secret: rinse grounds " +
+  "10s hot first to strip bitter fines.";
 
 if (RECIPE.length > 180) {
   throw new Error(`Recipe is ${RECIPE.length} characters, over the 180 limit`);
